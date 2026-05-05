@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Flask Modern Login</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .kutu {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 320px;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px;
+      margin: 5px;
+      width: 95%;
+      border: none;
+      border-radius: 8px;
+      background: #667eea;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #5a67d8;
+    }
+
+    hr {
+      margin: 20px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="kutu">
+
+  <h2>Kayıt Ol</h2>
+  <input id="ruser" placeholder="kullanıcı">
+  <input id="rpass" type="password" placeholder="şifre">
+  <button onclick="register()">Kayıt Ol</button>
+
+  <hr>
+
+  <h2>Giriş Yap</h2>
+  <input id="luser" placeholder="kullanıcı">
+  <input id="lpass" type="password" placeholder="şifre">
+  <button onclick="login()">Giriş Yap</button>
+
+  <button onclick="cikis()">Çıkış Yap</button>
+
+  <p id="msg"></p>
+
+</div>
+
+<script>
+
+async function register() {
+  let res = await fetch("/register", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      username: document.getElementById("ruser").value,
+      password: document.getElementById("rpass").value
+    })
+  });
+
+  let data = await res.json();
+  document.getElementById("msg").innerText = data.message;
+  document.getElementById("msg").style.color = "green";
+}
+
+async function login() {
+  let res = await fetch("/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      username: document.getElementById("luser").value,
+      password: document.getElementById("lpass").value
+    })
+  });
+
+  let data = await res.json();
+
+  if(data.message === "Giriş başarılı!") {
+    window.location.href = "/dashboard";
+  } else {
+    let msg = document.getElementById("msg");
+    msg.innerText = data.message;
+    msg.style.color = "red";
+  }
+}
+function cikis() {
+  document.getElementById("msg").innerText = "Çıkış yaptın";
+  document.getElementById("msg").style.color = "blue";
+}
+
+</script>
+
+</body>
+</html>
